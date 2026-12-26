@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lector Domis</string>
+    <string name="servicio_nombre">Lector Domis</string>
+    <string name="servicio_descripcion">Lee el texto de la lista de pedidos disponibles de Mensajeros Urbanos (app del conductor) y lo pasa a Mapa Domis para verlos en el mapa. Solo lee esa app. No toca, no acepta ni rechaza pedidos, y lo que lee se queda en este celular.</string>
+</resources>
