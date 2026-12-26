@@ -31,4 +31,4 @@ Leer la pantalla de otra app puede ir contra las reglas de Mensajeros Urbanos. S
 
 ## Cómo se compila
 
-GitHub Actions compila el APK en cada cambio y lo publica en Releases. La llave de firma está en los secretos del repositorio, no en el código.
+GitHub Actions compila el APK en cada cambio y lo publica en Releases. La llave de firma no está en el código: se guarda en la caché privada de Actions del repositorio.

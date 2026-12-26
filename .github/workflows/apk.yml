@@ -25,20 +25,38 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Llave de firma (secreto del repositorio, nunca en el código)
+      # La llave de firma no está en el código. Se guarda en la caché privada de Actions de este
+      # repositorio (o en secretos KEYSTORE_B64/KEYSTORE_PASS si algún día se agregan).
+      # El flujo no corre con pull requests, así que código ajeno no puede leerla.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.lector-firma
+          key: lector-firma-v1
+
+      - name: Llave de firma
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: |
+          D="$HOME/.lector-firma"
+          mkdir -p "$D"
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/lector.jks"
-            echo "KS_FILE=$RUNNER_TEMP/lector.jks" >> "$GITHUB_ENV"
+            KS="$RUNNER_TEMP/lector.jks"; P="$KEYSTORE_PASS"
           else
-            echo "::warning::Sin llave de firma: se firma con llave de prueba (para actualizar habrá que desinstalar primero)."
+            if [ ! -f "$D/lector.jks" ]; then
+              openssl rand -hex 16 > "$D/pass"
+              keytool -genkeypair -keystore "$D/lector.jks" -storetype PKCS12 -alias lector -keyalg RSA -keysize 2048 \
+                -validity 10000 -storepass "$(cat "$D/pass")" -keypass "$(cat "$D/pass")" -dname "CN=Lector Domis"
+              echo "::warning::Llave de firma nueva. Si ya tenías instalada una versión firmada con otra llave, desinstálala antes."
+            fi
+            KS="$D/lector.jks"; P="$(cat "$D/pass")"
           fi
+          echo "::add-mask::$P"
+          echo "KS_FILE=$KS" >> "$GITHUB_ENV"
+          echo "KS_PASS=$P" >> "$GITHUB_ENV"
 
       - name: Compilar
-        env:
-          KS_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Publicar en Releases
