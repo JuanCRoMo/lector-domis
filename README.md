@@ -14,7 +14,7 @@ Leer la pantalla de otra app puede ir contra las reglas de Mensajeros Urbanos. S
 
 ## Instalar
 
-1. En el celular abre <https://github.com/JuanCRoMo/lector-domis/releases/latest/download/LectorDomis.apk> y descárgala.
+1. En el celular abre (sin iniciar sesión, si el repositorio es público) <https://github.com/JuanCRoMo/lector-domis/releases/latest/download/LectorDomis.apk> y descárgala.
 2. Abre el archivo descargado. Si el celular dice que no deja instalar apps de esa fuente, toca **Ajustes** y activa **Permitir desde esta fuente** para el navegador. Vuelve e instala.
 3. Si Google Play Protect avisa de una app desconocida, toca **Más detalles → Instalar de todas formas**.
 
